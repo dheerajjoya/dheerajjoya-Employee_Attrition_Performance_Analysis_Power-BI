@@ -1,0 +1,21 @@
+EVALUATE
+ROW (
+    "Total Employees", [Total Employees],
+    "Attrition Count", [Attrition Count],
+    "Active Employees", [Active Employees],
+    "Attrition Rate", [Attrition Rate],
+    "Average Monthly Income", [Average Monthly Income],
+    "Average Age", [Average Age],
+    "Average Tenure", [Average Tenure],
+    "Average Performance Rating", [Average Performance Rating],
+    "Average Years Since Promotion", [Average Years Since Promotion],
+    "Average Training Count", [Average Training Count],
+    "Overtime Employees", [Overtime Employees],
+    "Overtime Rate", [Overtime Rate],
+    "Average Job Satisfaction", [Average Job Satisfaction],
+    "Average Job Involvement", [Average Job Involvement],
+    "Average Salary Hike Percent", [Average Salary Hike Percent]
+)
+
+EVALUATE
+SUMMARIZECOLUMNS ( Employees[Department], "Employees", [Total Employees], "Leavers", [Attrition Count], "Rate", [Attrition Rate] )

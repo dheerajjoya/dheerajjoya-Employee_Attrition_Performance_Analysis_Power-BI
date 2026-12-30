@@ -1,0 +1,44 @@
+Total Employees =
+DISTINCTCOUNT ( Employees[EmployeeNumber] )
+
+Attrition Count =
+COALESCE ( CALCULATE ( [Total Employees], KEEPFILTERS ( Employees[Attrition] = "Yes" ) ), 0 )
+
+Active Employees =
+COALESCE ( CALCULATE ( [Total Employees], KEEPFILTERS ( Employees[Attrition] = "No" ) ), 0 )
+
+Attrition Rate =
+DIVIDE ( [Attrition Count], [Total Employees] )
+
+Average Monthly Income =
+AVERAGE ( Employees[MonthlyIncome] )
+
+Average Age =
+AVERAGE ( Employees[Age] )
+
+Average Tenure =
+AVERAGE ( Employees[YearsAtCompany] )
+
+Average Performance Rating =
+AVERAGE ( Employees[PerformanceRating] )
+
+Average Years Since Promotion =
+AVERAGE ( Employees[YearsSinceLastPromotion] )
+
+Average Training Count =
+AVERAGE ( Employees[TrainingTimesLastYear] )
+
+Overtime Employees =
+COALESCE ( CALCULATE ( [Total Employees], KEEPFILTERS ( Employees[OverTime] = "Yes" ) ), 0 )
+
+Overtime Rate =
+DIVIDE ( [Overtime Employees], [Total Employees] )
+
+Average Job Satisfaction =
+AVERAGE ( Employees[JobSatisfaction] )
+
+Average Job Involvement =
+AVERAGE ( Employees[JobInvolvement] )
+
+Average Salary Hike Percent =
+DIVIDE ( AVERAGE ( Employees[PercentSalaryHike] ), 100 )

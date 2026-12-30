@@ -1,0 +1,48 @@
+createOrReplace
+
+	ref table Employees
+
+		measure 'Total Employees' = DISTINCTCOUNT ( Employees[EmployeeNumber] )
+			formatString: #,0
+
+		measure 'Attrition Count' = COALESCE ( CALCULATE ( [Total Employees], KEEPFILTERS ( Employees[Attrition] = "Yes" ) ), 0 )
+			formatString: #,0
+
+		measure 'Active Employees' = COALESCE ( CALCULATE ( [Total Employees], KEEPFILTERS ( Employees[Attrition] = "No" ) ), 0 )
+			formatString: #,0
+
+		measure 'Attrition Rate' = DIVIDE ( [Attrition Count], [Total Employees] )
+			formatString: 0.00%
+
+		measure 'Average Monthly Income' = AVERAGE ( Employees[MonthlyIncome] )
+			formatString: #,0.00
+
+		measure 'Average Age' = AVERAGE ( Employees[Age] )
+			formatString: 0.00
+
+		measure 'Average Tenure' = AVERAGE ( Employees[YearsAtCompany] )
+			formatString: 0.00
+
+		measure 'Average Performance Rating' = AVERAGE ( Employees[PerformanceRating] )
+			formatString: 0.00
+
+		measure 'Average Years Since Promotion' = AVERAGE ( Employees[YearsSinceLastPromotion] )
+			formatString: 0.00
+
+		measure 'Average Training Count' = AVERAGE ( Employees[TrainingTimesLastYear] )
+			formatString: 0.00
+
+		measure 'Overtime Employees' = COALESCE ( CALCULATE ( [Total Employees], KEEPFILTERS ( Employees[OverTime] = "Yes" ) ), 0 )
+			formatString: #,0
+
+		measure 'Overtime Rate' = DIVIDE ( [Overtime Employees], [Total Employees] )
+			formatString: 0.00%
+
+		measure 'Average Job Satisfaction' = AVERAGE ( Employees[JobSatisfaction] )
+			formatString: 0.00
+
+		measure 'Average Job Involvement' = AVERAGE ( Employees[JobInvolvement] )
+			formatString: 0.00
+
+		measure 'Average Salary Hike Percent' = DIVIDE ( AVERAGE ( Employees[PercentSalaryHike] ), 100 )
+			formatString: 0.00%

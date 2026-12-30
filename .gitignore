@@ -1,0 +1,10 @@
+~$*
+*.tmp
+*.bak
+.pbi/
+**/.pbi/
+Desktop.ini
+Thumbs.db
+.env
+*.pem
+*.key
